@@ -38,7 +38,7 @@ jobs:
     inputs:
       repo: CloneRepo.outputs.repo
     outputs:
-      generatedCatsPretrained:
+      generatedImages:
         type: dataset
         with:
           ref: sd35-results

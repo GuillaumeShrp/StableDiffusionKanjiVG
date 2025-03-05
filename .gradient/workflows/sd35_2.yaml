@@ -9,7 +9,7 @@ on:
 jobs:
   CloneRepo:
     resources:
-      instance-type: C3        # CPU instance for cloning (as in official example&#8203;:contentReference[oaicite:5]{index=5})
+      instance-type: C5        # CPU instance for cloning (as in official example&#8203;:contentReference[oaicite:5]{index=5})
     outputs:
       repo:
         type: volume           # Stores the cloned repo in a volume
@@ -19,7 +19,7 @@ jobs:
 
   RunHelloPy:
     resources:
-      instance-type: C3        # Use a CPU instance to run the script (sufficient for hello.py)
+      instance-type: C5        # Use a CPU instance to run the script (sufficient for hello.py)
     needs: 
       - CloneRepo              # Run this job after CloneRepo completes
     inputs:

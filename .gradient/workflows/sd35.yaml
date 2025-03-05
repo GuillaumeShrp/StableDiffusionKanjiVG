@@ -16,7 +16,6 @@ jobs:
     uses: git-checkout@v1
     with:
       url: context.event.github.url
-      ref: context.event.github.ref
       token: ${{ secrets.GITHUB_TOKEN }}  # Use the GitHub token to access the repo
 
   RunHelloPy:
@@ -37,4 +36,3 @@ context:
   event:
     github:
       url: https://github.com/GuillaumeShrp/StableDiffusionKanjiVG
-      ref: 3c5ad5fcb96253f127ea72cf627dc551b866160b

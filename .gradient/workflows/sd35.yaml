@@ -32,3 +32,9 @@ jobs:
       args:
         - python
         - /inputs/repo/hello.py   # Command to execute the hello.py script from the cloned repo
+
+context:
+  event:
+    github:
+      url: https://github.com/GuillaumeShrp/StableDiffusionKanjiVG
+      ref: 3c5ad5fcb96253f127ea72cf627dc551b866160b

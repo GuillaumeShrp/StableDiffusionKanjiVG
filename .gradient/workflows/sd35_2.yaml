@@ -1,4 +1,5 @@
 # .gradient/workflows/manual_run_example.yaml
+name: "StableDiffusionKanjiVG"    # Workflow name
 
 on:
   github:

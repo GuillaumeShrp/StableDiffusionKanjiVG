@@ -15,7 +15,8 @@ jobs:
         type: volume           # Stores the cloned repo in a volume
     uses: git-checkout@v1
     with:
-      url: https://github.com/GuillaumeShrp/StableDiffusionKanjiVG
+      url: context.event.github.url
+      ref: context.event.github.ref
       token: ${{ secrets.GITHUB_TOKEN }}  # Use the GitHub token to access the repo
 
   RunHelloPy:
@@ -27,7 +28,7 @@ jobs:
       repo: CloneRepo.outputs.repo   # Use the cloned repo volume as input
     uses: container@v1
     with:
-      image: python:3.11       # Use Python 3.11 container for execution (runtime environment)
+      image: tensorflow/tensorflow:1.14.0-gpu-py3
       args:
         - python
         - /inputs/repo/hello.py   # Command to execute the hello.py script from the cloned repo

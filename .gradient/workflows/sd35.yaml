@@ -16,7 +16,9 @@ jobs:
     uses: git-checkout@v1
     with:
       url: context.event.github.url
-      token: ${{ secrets.GITHUB_TOKEN }}  # Use the GitHub token to access the repo
+      username: GuillaumeShrp
+      password: secret:GITHUB_TOKEN
+      # token: ${{ secrets.GITHUB_TOKEN }}  # Use the GitHub token to access the repo
 
   RunHelloPy:
     resources:

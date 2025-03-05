@@ -1,35 +1,56 @@
-# .gradient/workflows/manual_run_example.yaml
-name: FirstWorkflow
-
 on:
   github:
     branches:
-      only: main    # (Commented out to disable auto-trigger on push&#8203;:contentReference[oaicite:4]{index=4})
+      only: main
 
 jobs:
   CloneRepo:
     resources:
-      instance-type: C5        # CPU instance for cloning (as in official example&#8203;:contentReference[oaicite:5]{index=5})
+      instance-type: C5
     outputs:
       repo:
-        type: volume           # Stores the cloned repo in a volume
+        type: volume
     uses: git-checkout@v1
     with:
       url: https://github.com/GuillaumeShrp/StableDiffusionKanjiVG
       username: GuillaumeShrp
       password: secret:GITHUB_TOKEN
-      # token: ${{ secrets.GITHUB_TOKEN }}  # Use the GitHub token to access the repo
 
   RunHelloPy:
     resources:
-      instance-type: P5000        # Use a CPU instance to run the script (sufficient for hello.py)
+      instance-type: C5
     needs: 
-      - CloneRepo              # Run this job after CloneRepo completes
+      - CloneRepo
     inputs:
-      repo: CloneRepo.outputs.repo   # Use the cloned repo volume as input
+      repo: CloneRepo.outputs.repo
     uses: container@v1
     with:
       image: tensorflow/tensorflow:1.14.0-gpu-py3
       args:
         - python
-        - /inputs/repo/hello.py   # Command to execute the hello.py script from the cloned repo
+        - /inputs/repo/hello.py
+
+  RunSDInference:
+    resources:
+      instance-type: P5000
+    needs: 
+      - CloneRepo
+    inputs:
+      repo: CloneRepo.outputs.repo
+    outputs:
+      generatedCatsPretrained:
+        type: dataset
+        with:
+          ref: sd35-results
+    uses: container@v1
+    with:
+      image: tensorflow/tensorflow:1.14.0-gpu-py3
+      args: |-
+        pip install -U diffusers[torch] transformers accelerate safetensors xformers bitsandbytes
+        pip install -q -U --pre torch torchvision torchaudio
+        pip uninstall -q -y protobuf
+        pip cache purge
+        pip install -q protobuf==3.20.0
+        pip install -q -U IPython
+        python /inputs/repo/runSD35.py
+        ls /outputs

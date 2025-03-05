@@ -1,25 +1,31 @@
-'on':
-  github:
-    branches:
-      only: main
+# .gradient/workflows/manual_run_example.yaml
+
+# on:
+#   github:
+#     branches:
+#       only: main    # (Commented out to disable auto-trigger on push&#8203;:contentReference[oaicite:4]{index=4})
+
 jobs:
   CloneRepo:
     resources:
-      instance-type: C5
+      instance-type: C3        # CPU instance for cloning (as in official example&#8203;:contentReference[oaicite:5]{index=5})
     outputs:
       repo:
-        type: volume
+        type: volume           # Stores the cloned repo in a volume
     uses: git-checkout@v1
     with:
-      url: context.event.github.url
-  HelloWorld:
+      url: https://github.com/GuillaumeShrp/StableDiffusionKanjiVG
+
+  RunHelloPy:
     resources:
-      instance-type: C5
-    needs:
-      - CloneRepo
+      instance-type: C3        # Use a CPU instance to run the script (sufficient for hello.py)
+    needs: 
+      - CloneRepo              # Run this job after CloneRepo completes
     inputs:
-      repo: CloneRepo.outputs.repo
-    uses: script@v1
+      repo: CloneRepo.outputs.repo   # Use the cloned repo volume as input
+    uses: container@v1
     with:
-      script: python /inputs/repo/hello.py
-      image: tensorflow/tensorflow:1.14.0-py3
+      image: python:3.11       # Use Python 3.11 container for execution (runtime environment)
+      args:
+        - python
+        - /inputs/repo/hello.py   # Command to execute the hello.py script from the cloned repo

@@ -1,9 +1,9 @@
 # .gradient/workflows/manual_run_example.yaml
 
-# on:
-#   github:
-#     branches:
-#       only: main    # (Commented out to disable auto-trigger on push&#8203;:contentReference[oaicite:4]{index=4})
+on:
+  github:
+    branches:
+      only: main    # (Commented out to disable auto-trigger on push&#8203;:contentReference[oaicite:4]{index=4})
 
 jobs:
   CloneRepo:

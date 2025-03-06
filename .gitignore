@@ -1,3 +1,2 @@
-dataset/png
-dataset/kanji_png
+dataset/png/*
 SimpleTuner
